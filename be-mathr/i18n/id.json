@@ -4,6 +4,9 @@
   "sound": "Suara",
   "setup": {
     "title": "Ayo bermain",
+    "name": "Namamu",
+    "namePlaceholder": "Ketik namamu",
+    "nameHint": "Namamu muncul saat kamu membagikan skor.",
     "range": "Rentang angka",
     "from": "Dari",
     "start": "Mulai kuis",
@@ -50,12 +53,14 @@
     "given": "Jawabmu {value}, benar {answer}",
     "again": "Main lagi",
     "settings": "Ubah pengaturan",
-    "timeout": "Waktu habis"
+    "timeout": "Waktu habis",
+    "player": "{name} bermain"
   },
   "share": {
     "button": "Bagikan",
     "title": "Be Mathr",
-    "text": "Saya menjawab {correct} dari {total} di Be Mathr",
+    "text": "{name} menjawab {correct} dari {total} di Be Mathr",
+    "textAnon": "Saya menjawab {correct} dari {total} di Be Mathr",
     "copied": "Tautan disalin",
     "manual": "Salin tautan secara manual",
     "linkLabel": "Tautan berbagi",

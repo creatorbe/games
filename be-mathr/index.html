@@ -127,6 +127,12 @@
       <h1 class="card-title" data-i18n="setup.title">Let's play</h1>
 
       <div class="field">
+        <label class="field-label" for="player-name" data-i18n="setup.name">Your name</label>
+        <input id="player-name" type="text" class="name-input" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Type your name" data-i18n-placeholder="setup.namePlaceholder">
+        <p class="hint" data-i18n="setup.nameHint">Your name appears when you share your score.</p>
+      </div>
+
+      <div class="field">
         <span class="field-label" data-i18n="setup.range">Number range</span>
         <div class="range-row">
           <label class="range-box">
@@ -281,6 +287,7 @@
   <section id="screen-result" class="screen" hidden>
     <div class="card result-card">
       <h1 class="card-title" data-i18n="result.title">Well done!</h1>
+      <p class="result-player" id="result-player" hidden></p>
       <p class="result-note" id="result-note" data-i18n="result.timeout" hidden>Time is up</p>
       <div class="result-stars" id="result-stars">⭐⭐⭐</div>
       <div class="score" id="score">0 / 0</div>

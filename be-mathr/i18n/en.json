@@ -4,6 +4,9 @@
   "sound": "Sound",
   "setup": {
     "title": "Let's play",
+    "name": "Your name",
+    "namePlaceholder": "Type your name",
+    "nameHint": "Your name appears when you share your score.",
     "range": "Number range",
     "from": "From",
     "start": "Start the quiz",
@@ -50,12 +53,14 @@
     "given": "You said {value}, it is {answer}",
     "again": "Play again",
     "settings": "Change settings",
-    "timeout": "Time is up"
+    "timeout": "Time is up",
+    "player": "{name} played"
   },
   "share": {
     "button": "Share",
     "title": "Be Mathr",
-    "text": "I scored {correct} / {total} in Be Mathr",
+    "text": "{name} scored {correct} / {total} in Be Mathr",
+    "textAnon": "I scored {correct} / {total} in Be Mathr",
     "copied": "Link copied",
     "manual": "Copy the link manually",
     "linkLabel": "Share link",

@@ -80,6 +80,8 @@ const elements = {
   score: document.getElementById("score"),
   accuracy: document.getElementById("accuracy"),
   resultTime: document.getElementById("result-time"),
+  resultPlayer: document.getElementById("result-player"),
+  playerName: document.getElementById("player-name"),
   review: document.getElementById("review"),
   again: document.getElementById("again-button"),
   settings: document.getElementById("settings-button"),
@@ -264,6 +266,7 @@ function startClock(settings) {
 
 function startQuiz() {
   stopClock();
+  store.set("name", elements.playerName.value.trim().slice(0, 24));
   const settings = readSettings();
   if (settings.operators.length === 0) {
     return;
@@ -415,6 +418,9 @@ function finishQuiz(options) {
   elements.score.textContent = correct + " / " + total;
   elements.accuracy.textContent = accuracy + "%";
   elements.resultTime.textContent = quiz.elapsed + "s";
+  const playerName = elements.playerName.value.trim();
+  elements.resultPlayer.hidden = playerName === "";
+  elements.resultPlayer.textContent = playerName ? interpolate(translate("result.player"), { name: playerName }) : "";
   elements.resultNote.hidden = !timedOut;
   const starCount = accuracy >= 90 ? 3 : accuracy >= 60 ? 2 : accuracy >= 30 ? 1 : 0;
   elements.resultStars.textContent = "⭐".repeat(starCount) + "☆".repeat(3 - starCount);
@@ -477,6 +483,7 @@ function applySettings(settings) {
     limit.checked = true;
   }
   syncTimerLength();
+  elements.playerName.value = store.get("name", "") || "";
   updateSummary();
 }
 
@@ -521,6 +528,7 @@ function applySharedSettings(shared) {
     }
   }
   syncTimerLength();
+  elements.playerName.value = store.get("name", "") || "";
   updateSummary();
 }
 
@@ -528,6 +536,7 @@ function restoreSettings() {
   const last = store.get("lastSettings", null);
   if (!last) {
     syncTimerLength();
+  elements.playerName.value = store.get("name", "") || "";
     updateSummary();
     return;
   }
@@ -661,7 +670,10 @@ async function handleShare() {
   const payload = sharePayload();
   const score = payload.score || { correct: 0, total: 0 };
   const url = buildShareUrl();
-  const text = interpolate(translate("share.text"), { correct: score.correct, total: score.total });
+  const name = elements.playerName.value.trim();
+  const text = name
+    ? interpolate(translate("share.text"), { name, correct: score.correct, total: score.total })
+    : interpolate(translate("share.textAnon"), { correct: score.correct, total: score.total });
   if (typeof navigator.share === "function") {
     try {
       await navigator.share({ title: translate("share.title"), text, url });
@@ -968,6 +980,7 @@ function bind() {
   document.querySelectorAll('input[name="timer-mode"]').forEach((node) => {
     node.addEventListener("change", () => {
       syncTimerLength();
+  elements.playerName.value = store.get("name", "") || "";
       updateSummary();
     });
   });
@@ -1006,6 +1019,7 @@ async function boot() {
     state.shared = shared;
   }
   syncTimerLength();
+  elements.playerName.value = store.get("name", "") || "";
   const available = ["en", "id"];
   const requested = new URLSearchParams(window.location.search).get("lang");
   if (available.includes(requested)) {
