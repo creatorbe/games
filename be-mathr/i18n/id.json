@@ -1,0 +1,81 @@
+{
+  "title": "Be Mathr",
+  "tagline": "Belajar angka sambil bermain",
+  "sound": "Suara",
+  "setup": {
+    "title": "Ayo bermain",
+    "range": "Rentang angka",
+    "from": "Dari",
+    "start": "Mulai kuis",
+    "end": "Sampai",
+    "rangeHint": "Setiap operasi menghasilkan satu soal untuk tiap angka dalam rentang.",
+    "operators": "Operasi",
+    "shuffleEach": "Acak soal ini",
+    "shuffleAll": "Campurkan semua operasi",
+    "add": "Penjumlahan",
+    "subtract": "Pengurangan",
+    "multiply": "Perkalian",
+    "divide": "Pembagian",
+    "answerMode": "Kapan jawaban ditampilkan",
+    "answerEach": "Setelah tiap soal",
+    "answerEnd": "Hanya di akhir",
+    "answerFormat": "Cara menjawab",
+    "multipleChoice": "Pilih jawaban",
+    "essay": "Ketik jawaban",
+    "timer": "Timer",
+    "timerOff": "Tanpa timer",
+    "timerCount": "Hitung mundur",
+    "timerUp": "Hitung naik",
+    "timerLength": "Durasi",
+    "timerLimit1": "1 mnt",
+    "timerLimit2": "2 mnt",
+    "timerLimit3": "3 mnt",
+    "timerLimit5": "5 mnt",
+    "tableHint": "Untuk latihan tabel perkalian, atur mulai dari 2 atau lebih.",
+    "questionCount": "{count} soal"
+  },
+  "quiz": {
+    "quit": "Keluar",
+    "delete": "Hapus",
+    "submit": "Cek",
+    "correct": "Benar!",
+    "wrong": "Jawabannya {answer}",
+    "next": "Lanjut"
+  },
+  "result": {
+    "title": "Hebat!",
+    "accuracy": "Ketepatan",
+    "time": "Waktu",
+    "yourAnswer": "Jawabanmu {value}",
+    "given": "Jawabmu {value}, benar {answer}",
+    "again": "Main lagi",
+    "settings": "Ubah pengaturan",
+    "timeout": "Waktu habis"
+  },
+  "share": {
+    "button": "Bagikan",
+    "title": "Be Mathr",
+    "text": "Saya menjawab {correct} dari {total} di Be Mathr",
+    "copied": "Tautan disalin",
+    "manual": "Salin tautan secara manual",
+    "linkLabel": "Tautan berbagi",
+    "bannerTitle": "Dibagikan teman: {correct} / {total}",
+    "bannerTitleNoScore": "Pengaturan dibagikan teman",
+    "bannerSettings": "{from} sampai {to} · {operations} · {timer}",
+    "bannerStart": "Mulai"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem"
+  },
+  "a11y": {
+    "language": "Bahasa"
+  },
+  "footer": {
+    "craftedWith": "Dibuat dengan",
+    "openContribute": "Buka kontribusi",
+    "love": "cinta"
+  }
+}
