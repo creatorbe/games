@@ -22,7 +22,15 @@
     "answerFormat": "Cara menjawab",
     "multipleChoice": "Pilih jawaban",
     "essay": "Ketik jawaban",
-    "timer": "Tampilkan timer",
+    "timer": "Timer",
+    "timerOff": "Tanpa timer",
+    "timerCount": "Hitung mundur",
+    "timerUp": "Hitung naik",
+    "timerLength": "Durasi",
+    "timerLimit1": "1 mnt",
+    "timerLimit2": "2 mnt",
+    "timerLimit3": "3 mnt",
+    "timerLimit5": "5 mnt",
     "tableHint": "Untuk latihan tabel perkalian, atur mulai dari 2 atau lebih.",
     "questionCount": "{count} soal"
   },
@@ -41,10 +49,33 @@
     "yourAnswer": "Jawabanmu {value}",
     "given": "Jawabmu {value}, benar {answer}",
     "again": "Main lagi",
-    "settings": "Ubah pengaturan"
+    "settings": "Ubah pengaturan",
+    "timeout": "Waktu habis"
+  },
+  "share": {
+    "button": "Bagikan",
+    "title": "Math Kids",
+    "text": "Saya menjawab {correct} dari {total} di Math Kids",
+    "copied": "Tautan disalin",
+    "manual": "Salin tautan secara manual",
+    "linkLabel": "Tautan berbagi",
+    "bannerTitle": "Dibagikan teman: {correct} / {total}",
+    "bannerTitleNoScore": "Pengaturan dibagikan teman",
+    "bannerSettings": "{from} sampai {to} · {operations} · {timer}",
+    "bannerStart": "Mulai"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem"
+  },
+  "a11y": {
+    "language": "Bahasa"
   },
   "footer": {
-    "madeWith": "Dibuat untuk anak-anak",
-    "contribute": "Terima kontribusi"
+    "craftedWith": "Dibuat dengan",
+    "openContribute": "Buka kontribusi",
+    "love": "cinta"
   }
 }

@@ -2,9 +2,16 @@ import {
   buildQuestions,
   buildChoices,
   evaluate,
-  describeQuestion,
-  OPERATORS
+  describeQuestion
 } from "./generator.js";
+import {
+  encodeSettings,
+  decodeSettings,
+  DEFAULTS,
+  ANSWER_MODES,
+  ANSWER_FORMATS,
+  TIMER_LIMITS
+} from "./share.js";
 
 const store = {
   get(key, fallback) {
@@ -24,13 +31,26 @@ const store = {
   }
 };
 
+const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
 const state = {
   lang: store.get("lang", null) || (navigator.language || "id").slice(0, 2),
   sound: store.get("sound", true),
+  theme: "system",
   texts: {},
   quiz: null,
+  shared: null,
   audio: null,
   autoAdvance: null
+};
+
+const stars = {
+  canvas: null,
+  context: null,
+  items: [],
+  frame: 0,
+  running: false,
+  lastTime: 0
 };
 
 const elements = {
@@ -40,7 +60,7 @@ const elements = {
   rangeStart: document.getElementById("range-start"),
   rangeEnd: document.getElementById("range-end"),
   shuffleAll: document.getElementById("shuffle-all"),
-  timerOn: document.getElementById("timer-on"),
+  timerLength: document.getElementById("timer-length"),
   summary: document.getElementById("summary"),
   start: document.getElementById("start-button"),
   progress: document.getElementById("progress-fill"),
@@ -55,13 +75,22 @@ const elements = {
   feedbackText: document.getElementById("feedback-text"),
   next: document.getElementById("next-button"),
   quit: document.getElementById("quit-button"),
-  stars: document.getElementById("stars"),
+  resultNote: document.getElementById("result-note"),
+  resultStars: document.getElementById("result-stars"),
   score: document.getElementById("score"),
   accuracy: document.getElementById("accuracy"),
   resultTime: document.getElementById("result-time"),
   review: document.getElementById("review"),
   again: document.getElementById("again-button"),
   settings: document.getElementById("settings-button"),
+  shareButton: document.getElementById("share-button"),
+  shareBox: document.getElementById("share-box"),
+  shareStatus: document.getElementById("share-status"),
+  shareUrl: document.getElementById("share-url"),
+  shareBanner: document.getElementById("share-banner"),
+  shareBannerTitle: document.getElementById("share-banner-title"),
+  shareBannerDetail: document.getElementById("share-banner-detail"),
+  shareBannerStart: document.getElementById("share-banner-start"),
   soundToggle: document.getElementById("sound-toggle"),
   soundIcon: document.getElementById("sound-icon"),
   confetti: document.getElementById("confetti")
@@ -90,10 +119,19 @@ function applyLanguage() {
     const value = translate(key);
     node.textContent = value.includes("{") ? interpolate(value, translationValues(key)) : value;
   });
+  document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+    node.setAttribute("aria-label", translate(node.dataset.i18nAria));
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach((node) => {
+    node.setAttribute("title", translate(node.dataset.i18nTitle));
+  });
   document.querySelectorAll("[data-lang]").forEach((node) => {
     node.setAttribute("aria-pressed", node.dataset.lang === state.lang ? "true" : "false");
   });
   updateSummary();
+  if (state.shared) {
+    showShareBanner(state.shared);
+  }
   if (state.quiz) {
     renderQuestion();
   }
@@ -130,6 +168,8 @@ function readSettings() {
   });
   const mode = document.querySelector('input[name="answer-mode"]:checked').value;
   const format = document.querySelector('input[name="answer-format"]:checked').value;
+  const timer = document.querySelector('input[name="timer-mode"]:checked').value;
+  const limit = Number(document.querySelector('input[name="timer-limit"]:checked').value);
   return {
     start: Number(elements.rangeStart.value) || 1,
     end: Number(elements.rangeEnd.value) || 10,
@@ -138,7 +178,8 @@ function readSettings() {
     shuffleOperators: elements.shuffleAll.checked,
     mode,
     format,
-    timer: elements.timerOn.checked
+    timer,
+    limit
   };
 }
 
@@ -157,6 +198,11 @@ function updateSummary() {
   elements.start.style.opacity = empty || count === 0 ? "0.5" : "1";
 }
 
+function syncTimerLength() {
+  const mode = document.querySelector('input[name="timer-mode"]:checked').value;
+  elements.timerLength.hidden = mode !== "count";
+}
+
 function showScreen(name) {
   elements.setup.hidden = name !== "setup";
   elements.quiz.hidden = name !== "quiz";
@@ -164,7 +210,60 @@ function showScreen(name) {
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
+function formatClock(seconds) {
+  const safe = Math.max(0, Math.floor(seconds));
+  const minutes = Math.floor(safe / 60);
+  const rest = safe % 60;
+  return minutes + ":" + String(rest).padStart(2, "0");
+}
+
+function stopClock() {
+  const quiz = state.quiz;
+  if (quiz && quiz.clock) {
+    clearInterval(quiz.clock);
+    quiz.clock = null;
+  }
+  if (state.autoAdvance) {
+    clearTimeout(state.autoAdvance);
+    state.autoAdvance = null;
+  }
+}
+
+function startClock(settings) {
+  const quiz = state.quiz;
+  elements.timer.classList.remove("danger");
+  if (settings.timer === "off") {
+    elements.timer.hidden = true;
+    elements.timer.textContent = "";
+    return;
+  }
+  elements.timer.hidden = false;
+  if (settings.timer === "count") {
+    quiz.deadline = Date.now() + settings.limit * 1000;
+    quiz.remaining = settings.limit;
+    elements.timer.textContent = formatClock(settings.limit);
+    quiz.clock = setInterval(() => {
+      const remaining = Math.max(0, Math.ceil((quiz.deadline - Date.now()) / 1000));
+      quiz.remaining = remaining;
+      elements.timer.textContent = formatClock(remaining);
+      elements.timer.classList.toggle("danger", remaining <= 10);
+      if (remaining <= 0) {
+        finishQuiz({ timedOut: true });
+      }
+    }, 250);
+    return;
+  }
+  quiz.startedAt = Date.now();
+  quiz.elapsed = 0;
+  elements.timer.textContent = "0s";
+  quiz.clock = setInterval(() => {
+    quiz.elapsed = Math.floor((Date.now() - quiz.startedAt) / 1000);
+    elements.timer.textContent = quiz.elapsed + "s";
+  }, 1000);
+}
+
 function startQuiz() {
+  stopClock();
   const settings = readSettings();
   if (settings.operators.length === 0) {
     return;
@@ -187,27 +286,25 @@ function startQuiz() {
     correct: 0,
     startedAt: Date.now(),
     elapsed: 0,
-    typed: ""
+    timedOut: false,
+    typed: "",
+    clock: null
   };
   store.set("lastSettings", {
     start: settings.start,
     end: settings.end,
     operators: settings.operators,
+    mix: settings.shuffleOperators,
     mode: settings.mode,
     format: settings.format,
-    timer: settings.timer
+    timer: settings.timer,
+    limit: settings.limit
   });
+  elements.resultNote.hidden = true;
+  elements.shareBox.hidden = true;
   showScreen("quiz");
   renderQuestion();
-  if (settings.timer) {
-    elements.timer.hidden = false;
-    state.quiz.clock = setInterval(() => {
-      state.quiz.elapsed = Math.floor((Date.now() - state.quiz.startedAt) / 1000);
-      elements.timer.textContent = state.quiz.elapsed + "s";
-    }, 1000);
-  } else {
-    elements.timer.hidden = true;
-  }
+  startClock(settings);
 }
 
 function readSeed() {
@@ -306,20 +403,21 @@ function advance() {
   renderQuestion();
 }
 
-function finishQuiz() {
+function finishQuiz(options) {
+  const timedOut = Boolean(options && options.timedOut);
   const quiz = state.quiz;
-  if (quiz.clock) {
-    clearInterval(quiz.clock);
-  }
+  stopClock();
   quiz.elapsed = Math.floor((Date.now() - quiz.startedAt) / 1000);
+  quiz.timedOut = timedOut;
   const total = quiz.questions.length;
   const correct = quiz.correct;
   const accuracy = total === 0 ? 0 : Math.round((correct / total) * 100);
   elements.score.textContent = correct + " / " + total;
   elements.accuracy.textContent = accuracy + "%";
   elements.resultTime.textContent = quiz.elapsed + "s";
-  const stars = accuracy >= 90 ? 3 : accuracy >= 60 ? 2 : accuracy >= 30 ? 1 : 0;
-  elements.stars.textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
+  elements.resultNote.hidden = !timedOut;
+  const starCount = accuracy >= 90 ? 3 : accuracy >= 60 ? 2 : accuracy >= 30 ? 1 : 0;
+  elements.resultStars.textContent = "⭐".repeat(starCount) + "☆".repeat(3 - starCount);
   elements.review.innerHTML = "";
   quiz.questions.forEach((question, index) => {
     const answer = quiz.answers[index];
@@ -342,21 +440,378 @@ function finishQuiz() {
   playTone("finish");
 }
 
+function normalizeTimerMode(value) {
+  if (value === true) {
+    return "up";
+  }
+  if (value === false) {
+    return "off";
+  }
+  if (["off", "count", "up"].includes(value)) {
+    return value;
+  }
+  return DEFAULTS.timer;
+}
+
+function applySettings(settings) {
+  elements.rangeStart.value = settings.start;
+  elements.rangeEnd.value = settings.end;
+  elements.shuffleAll.checked = Boolean(settings.mix);
+  document.querySelectorAll(".op-check").forEach((node) => {
+    node.checked = settings.operators.includes(node.value);
+  });
+  const mode = document.querySelector(`input[name="answer-mode"][value="${settings.mode}"]`);
+  if (mode) {
+    mode.checked = true;
+  }
+  const format = document.querySelector(`input[name="answer-format"][value="${settings.format}"]`);
+  if (format) {
+    format.checked = true;
+  }
+  const timer = document.querySelector(`input[name="timer-mode"][value="${settings.timer}"]`);
+  if (timer) {
+    timer.checked = true;
+  }
+  const limit = document.querySelector(`input[name="timer-limit"][value="${settings.limit}"]`);
+  if (limit) {
+    limit.checked = true;
+  }
+  syncTimerLength();
+  updateSummary();
+}
+
+function applySharedSettings(shared) {
+  const fields = shared.fields || {};
+  if (fields.from) {
+    elements.rangeStart.value = shared.start;
+  }
+  if (fields.to) {
+    elements.rangeEnd.value = shared.end;
+  }
+  if (fields.ops) {
+    document.querySelectorAll(".op-check").forEach((node) => {
+      node.checked = shared.operators.includes(node.value);
+    });
+  }
+  if (fields.mix) {
+    elements.shuffleAll.checked = Boolean(shared.mix);
+  }
+  if (fields.mode) {
+    const mode = document.querySelector(`input[name="answer-mode"][value="${shared.mode}"]`);
+    if (mode) {
+      mode.checked = true;
+    }
+  }
+  if (fields.format) {
+    const format = document.querySelector(`input[name="answer-format"][value="${shared.format}"]`);
+    if (format) {
+      format.checked = true;
+    }
+  }
+  if (fields.timer) {
+    const timer = document.querySelector(`input[name="timer-mode"][value="${shared.timer}"]`);
+    if (timer) {
+      timer.checked = true;
+    }
+  }
+  if (fields.limit) {
+    const limit = document.querySelector(`input[name="timer-limit"][value="${shared.limit}"]`);
+    if (limit) {
+      limit.checked = true;
+    }
+  }
+  syncTimerLength();
+  updateSummary();
+}
+
 function restoreSettings() {
   const last = store.get("lastSettings", null);
   if (!last) {
+    syncTimerLength();
     updateSummary();
     return;
   }
-  elements.rangeStart.value = last.start;
-  elements.rangeEnd.value = last.end;
-  elements.timerOn.checked = last.timer !== false;
-  document.querySelectorAll(".op-check").forEach((node) => {
-    node.checked = last.operators.includes(node.value);
+  const operators = Array.isArray(last.operators) && last.operators.length > 0 ? last.operators : DEFAULTS.operators;
+  applySettings({
+    start: Number(last.start) || DEFAULTS.start,
+    end: Number(last.end) || DEFAULTS.end,
+    operators,
+    mix: Boolean(last.mix),
+    mode: ANSWER_MODES.includes(last.mode) ? last.mode : DEFAULTS.mode,
+    format: ANSWER_FORMATS.includes(last.format) ? last.format : DEFAULTS.format,
+    timer: normalizeTimerMode(last.timer),
+    limit: TIMER_LIMITS.includes(Number(last.limit)) ? Number(last.limit) : DEFAULTS.limit
   });
-  document.querySelector(`input[name="answer-mode"][value="${last.mode}"]`).checked = true;
-  document.querySelector(`input[name="answer-format"][value="${last.format}"]`).checked = true;
-  updateSummary();
+}
+
+function operatorLabels(operators) {
+  const keys = {
+    add: "setup.add",
+    subtract: "setup.subtract",
+    multiply: "setup.multiply",
+    divide: "setup.divide"
+  };
+  return operators.map((operator) => translate(keys[operator])).join(" + ");
+}
+
+function timerLabel(settings) {
+  if (settings.timer === "count") {
+    const keys = {
+      60: "setup.timerLimit1",
+      120: "setup.timerLimit2",
+      180: "setup.timerLimit3",
+      300: "setup.timerLimit5"
+    };
+    return translate("setup.timerCount") + " " + translate(keys[settings.limit] || "setup.timerLimit2");
+  }
+  if (settings.timer === "up") {
+    return translate("setup.timerUp");
+  }
+  return translate("setup.timerOff");
+}
+
+function showShareBanner(shared) {
+  const title = shared.score
+    ? interpolate(translate("share.bannerTitle"), { correct: shared.score.correct, total: shared.score.total })
+    : translate("share.bannerTitleNoScore");
+  elements.shareBannerTitle.textContent = title;
+  const settings = readSettings();
+  elements.shareBannerDetail.hidden = !shared.hasSettings;
+  elements.shareBannerDetail.textContent = shared.hasSettings
+    ? interpolate(translate("share.bannerSettings"), {
+      from: settings.start,
+      to: settings.end,
+      operations: operatorLabels(settings.operators),
+      timer: timerLabel(settings)
+    })
+    : "";
+  elements.shareBanner.hidden = false;
+}
+
+function sharePayload() {
+  const quiz = state.quiz;
+  if (!quiz) {
+    const settings = readSettings();
+    return {
+      settings: {
+        start: settings.start,
+        end: settings.end,
+        operators: settings.operators,
+        mix: settings.shuffleOperators,
+        mode: settings.mode,
+        format: settings.format,
+        timer: settings.timer,
+        limit: settings.limit
+      },
+      score: null
+    };
+  }
+  return {
+    settings: {
+      start: quiz.settings.start,
+      end: quiz.settings.end,
+      operators: quiz.settings.operators,
+      mix: quiz.settings.shuffleOperators,
+      mode: quiz.settings.mode,
+      format: quiz.settings.format,
+      timer: quiz.settings.timer,
+      limit: quiz.settings.limit
+    },
+    score: { correct: quiz.correct, total: quiz.questions.length }
+  };
+}
+
+function buildShareUrl() {
+  const payload = sharePayload();
+  const base = window.location.origin + window.location.pathname;
+  return base + encodeSettings(payload.settings, payload.score);
+}
+
+async function copyToClipboard(text) {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    return copyWithField(text);
+  }
+  return copyWithField(text);
+}
+
+function copyWithField(text) {
+  try {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.top = "0";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    const done = document.execCommand("copy");
+    document.body.removeChild(field);
+    return done;
+  } catch {
+    return false;
+  }
+}
+
+async function handleShare() {
+  const payload = sharePayload();
+  const score = payload.score || { correct: 0, total: 0 };
+  const url = buildShareUrl();
+  const text = interpolate(translate("share.text"), { correct: score.correct, total: score.total });
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({ title: translate("share.title"), text, url });
+      return;
+    } catch (error) {
+      if (error && error.name === "AbortError") {
+        return;
+      }
+    }
+  }
+  const copied = await copyToClipboard(url);
+  elements.shareStatus.textContent = copied ? translate("share.copied") : translate("share.manual");
+  elements.shareUrl.value = url;
+  elements.shareBox.hidden = false;
+}
+
+function readStoredTheme() {
+  let raw = null;
+  try {
+    raw = localStorage.getItem("math-kids.theme");
+  } catch {
+    raw = null;
+  }
+  if (raw) {
+    try {
+      raw = JSON.parse(raw);
+    } catch {
+      raw = String(raw).replace(/^"|"$/g, "");
+    }
+  }
+  if (raw === "light" || raw === "dark" || raw === "system") {
+    return raw;
+  }
+  return "system";
+}
+
+function resolveTheme(pref) {
+  if (pref === "dark") {
+    return "dark";
+  }
+  if (pref === "light") {
+    return "light";
+  }
+  return themeMedia.matches ? "dark" : "light";
+}
+
+function applyTheme(pref) {
+  state.theme = pref;
+  const resolved = resolveTheme(pref);
+  document.documentElement.setAttribute("data-theme", resolved);
+  document.querySelectorAll("[data-theme-choice]").forEach((node) => {
+    node.setAttribute("aria-pressed", node.dataset.themeChoice === pref ? "true" : "false");
+  });
+  store.set("theme", pref);
+  syncStars(resolved === "dark");
+}
+
+function initStars() {
+  const canvas = document.getElementById("stars");
+  if (!canvas) {
+    return;
+  }
+  stars.canvas = canvas;
+  stars.context = canvas.getContext("2d");
+  resizeStars();
+  window.addEventListener("resize", resizeStars);
+}
+
+function resizeStars() {
+  if (!stars.context) {
+    return;
+  }
+  const ratio = window.devicePixelRatio || 1;
+  stars.canvas.width = Math.max(1, Math.floor(window.innerWidth * ratio));
+  stars.canvas.height = Math.max(1, Math.floor(window.innerHeight * ratio));
+  stars.context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  buildStars();
+  if (stars.running || document.documentElement.getAttribute("data-theme") === "dark") {
+    drawStars(stars.lastTime);
+  }
+}
+
+function buildStars() {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const count = Math.max(45, Math.min(150, Math.round((width * height) / 7000)));
+  const items = [];
+  for (let index = 0; index < count; index++) {
+    items.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 1.2 + 0.4,
+      base: Math.random() * 0.45 + 0.4,
+      speed: Math.random() * 1.3 + 0.35,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+  stars.items = items;
+}
+
+function drawStars(time) {
+  const context = stars.context;
+  if (!context) {
+    return;
+  }
+  stars.lastTime = time;
+  context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  stars.items.forEach((item) => {
+    const pulse = 0.5 + 0.5 * Math.sin((time / 1000) * item.speed + item.phase);
+    const alpha = item.base * (0.45 + 0.55 * pulse);
+    context.beginPath();
+    context.fillStyle = "rgba(255, 255, 255, " + alpha.toFixed(3) + ")";
+    context.arc(item.x, item.y, item.radius, 0, Math.PI * 2);
+    context.fill();
+  });
+}
+
+function loopStars(time) {
+  drawStars(time);
+  if (stars.running) {
+    stars.frame = requestAnimationFrame(loopStars);
+  }
+}
+
+function syncStars(active) {
+  if (!stars.context) {
+    return;
+  }
+  if (!active) {
+    stars.running = false;
+    if (stars.frame) {
+      cancelAnimationFrame(stars.frame);
+      stars.frame = 0;
+    }
+    stars.context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    return;
+  }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    stars.running = false;
+    if (stars.frame) {
+      cancelAnimationFrame(stars.frame);
+      stars.frame = 0;
+    }
+    drawStars(0);
+    return;
+  }
+  if (!stars.running) {
+    stars.running = true;
+    stars.frame = requestAnimationFrame(loopStars);
+  }
 }
 
 function playTone(kind) {
@@ -477,10 +932,10 @@ function bind() {
   elements.next.addEventListener("click", advance);
   elements.again.addEventListener("click", startQuiz);
   elements.settings.addEventListener("click", () => showScreen("setup"));
+  elements.shareButton.addEventListener("click", handleShare);
+  elements.shareBannerStart.addEventListener("click", startQuiz);
   elements.quit.addEventListener("click", () => {
-    if (state.quiz && state.quiz.clock) {
-      clearInterval(state.quiz.clock);
-    }
+    stopClock();
     state.quiz = null;
     showScreen("setup");
   });
@@ -498,14 +953,23 @@ function bind() {
   document.querySelectorAll("[data-lang]").forEach((node) => {
     node.addEventListener("click", () => loadLanguage(node.dataset.lang));
   });
+  document.querySelectorAll("[data-theme-choice]").forEach((node) => {
+    node.addEventListener("click", () => applyTheme(node.dataset.themeChoice));
+  });
   document.querySelectorAll(".keypad button").forEach((node) => {
     node.addEventListener("click", () => handleKey(node.dataset.key));
   });
-  document.querySelectorAll(".op-check, .shuffle-check, #range-start, #range-end, #shuffle-all, #timer-on").forEach((node) => {
+  document.querySelectorAll(".op-check, .shuffle-check, #range-start, #range-end, #shuffle-all").forEach((node) => {
     node.addEventListener("change", updateSummary);
   });
-  document.querySelectorAll('input[name="answer-mode"], input[name="answer-format"]').forEach((node) => {
+  document.querySelectorAll('input[name="answer-mode"], input[name="answer-format"], input[name="timer-limit"]').forEach((node) => {
     node.addEventListener("change", updateSummary);
+  });
+  document.querySelectorAll('input[name="timer-mode"]').forEach((node) => {
+    node.addEventListener("change", () => {
+      syncTimerLength();
+      updateSummary();
+    });
   });
   window.addEventListener("keydown", (event) => {
     if (state.quiz && state.quiz.settings.format === "essay" && !state.quiz.answers[state.quiz.index]) {
@@ -522,11 +986,26 @@ function bind() {
       }
     }
   });
+  if (typeof themeMedia.addEventListener === "function") {
+    themeMedia.addEventListener("change", () => {
+      if (state.theme === "system") {
+        applyTheme("system");
+      }
+    });
+  }
 }
 
 async function boot() {
   bind();
+  initStars();
+  applyTheme(readStoredTheme());
   restoreSettings();
+  const shared = decodeSettings(window.location.search);
+  if (shared.applied) {
+    applySharedSettings(shared);
+    state.shared = shared;
+  }
+  syncTimerLength();
   const available = ["en", "id"];
   if (!available.includes(state.lang)) {
     state.lang = "id";
