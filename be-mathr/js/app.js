@@ -41,7 +41,8 @@ const state = {
   quiz: null,
   shared: null,
   audio: null,
-  autoAdvance: null
+  autoAdvance: null,
+  installPrompt: null
 };
 
 const stars = {
@@ -95,6 +96,8 @@ const elements = {
   shareBannerStart: document.getElementById("share-banner-start"),
   soundToggle: document.getElementById("sound-toggle"),
   soundIcon: document.getElementById("sound-icon"),
+  installBox: document.getElementById("install-box"),
+  installButton: document.getElementById("install-button"),
   confetti: document.getElementById("confetti")
 };
 
@@ -126,6 +129,9 @@ function applyLanguage() {
   });
   document.querySelectorAll("[data-i18n-title]").forEach((node) => {
     node.setAttribute("title", translate(node.dataset.i18nTitle));
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+    node.setAttribute("placeholder", translate(node.dataset.i18nPlaceholder));
   });
   document.querySelectorAll("[data-lang]").forEach((node) => {
     node.setAttribute("aria-pressed", node.dataset.lang === state.lang ? "true" : "false");
@@ -1008,8 +1014,55 @@ function bind() {
   }
 }
 
+function setupInstall() {
+  const box = elements.installBox;
+  const button = elements.installButton;
+  if (!box || !button) {
+    return;
+  }
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    state.installPrompt = event;
+    box.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => {
+    state.installPrompt = null;
+    box.hidden = true;
+  });
+  button.addEventListener("click", async () => {
+    const promptEvent = state.installPrompt;
+    if (!promptEvent) {
+      return;
+    }
+    state.installPrompt = null;
+    box.hidden = true;
+    try {
+      await promptEvent.prompt();
+      await promptEvent.userChoice;
+    } catch (error) {
+      console.warn("Dialog install tidak selesai:", error);
+      return;
+    }
+  });
+}
+
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) {
+    return;
+  }
+  if (location.protocol !== "http:" && location.protocol !== "https:") {
+    return;
+  }
+  const scriptUrl = new URL("../sw.js", import.meta.url).href;
+  navigator.serviceWorker.register(scriptUrl).catch((error) => {
+    console.warn("Service worker gagal didaftarkan:", error);
+  });
+}
+
 async function boot() {
   bind();
+  setupInstall();
+  registerServiceWorker();
   initStars();
   applyTheme(readStoredTheme());
   restoreSettings();

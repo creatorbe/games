@@ -9,6 +9,9 @@
 <meta name="author" content="Hasan Basri (CreatorB)">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="google-site-verification" content="c1eP-amjnUW9-4C82pRE37xkDBzasCZzPHkt1jCJCAM">
+<meta name="theme-color" content="#ff7a59">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="canonical" href="https://creatorbe.github.io/games/be-mathr/">
 <link rel="alternate" hreflang="id-ID" href="https://creatorbe.github.io/games/be-mathr/">
 <link rel="alternate" hreflang="en-US" href="https://creatorbe.github.io/games/be-mathr/?lang=en">
@@ -125,6 +128,11 @@
     </div>
     <div class="card">
       <h1 class="card-title" data-i18n="setup.title">Let's play</h1>
+
+      <div class="install-box" id="install-box" hidden>
+        <button id="install-button" class="big-button small ghost" type="button" data-i18n="install.button">Install app</button>
+        <p class="hint" data-i18n="install.hint">Add it to the home screen so it keeps working without internet.</p>
+      </div>
 
       <div class="field">
         <label class="field-label" for="player-name" data-i18n="setup.name">Your name</label>

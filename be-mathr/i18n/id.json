@@ -69,6 +69,10 @@
     "bannerSettings": "{from} sampai {to} · {operations} · {timer}",
     "bannerStart": "Mulai"
   },
+  "install": {
+    "button": "Pasang aplikasi",
+    "hint": "Pasang di layar utama HP agar tetap bisa dimainkan tanpa internet."
+  },
   "theme": {
     "label": "Tema",
     "light": "Terang",

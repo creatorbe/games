@@ -69,6 +69,10 @@
     "bannerSettings": "{from} to {to} · {operations} · {timer}",
     "bannerStart": "Start now"
   },
+  "install": {
+    "button": "Install app",
+    "hint": "Add it to the home screen so it keeps working without internet."
+  },
   "theme": {
     "label": "Theme",
     "light": "Light",

@@ -330,6 +330,20 @@ main {
   margin-bottom: 18px;
 }
 
+.install-box {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 12px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 16px;
+  background: var(--card-soft);
+}
+
+.install-box .hint {
+  margin: 0;
+}
+
 .field-label {
   display: block;
   font-size: 13px;
