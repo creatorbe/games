@@ -1,0 +1,50 @@
+{
+  "title": "Math Kids",
+  "tagline": "Learn numbers with fun",
+  "sound": "Sound",
+  "setup": {
+    "title": "Let's play",
+    "range": "Number range",
+    "from": "From",
+    "start": "Start the quiz",
+    "end": "To",
+    "rangeHint": "Each operation gives one question per number in the range.",
+    "operators": "Operations",
+    "shuffleEach": "Shuffle this one",
+    "shuffleAll": "Mix all operations together",
+    "add": "Addition",
+    "subtract": "Subtraction",
+    "multiply": "Multiplication",
+    "divide": "Division",
+    "answerMode": "When to show the answer",
+    "answerEach": "After each question",
+    "answerEnd": "Only at the end",
+    "answerFormat": "How to answer",
+    "multipleChoice": "Multiple choice",
+    "essay": "Type the answer",
+    "timer": "Show timer",
+    "tableHint": "For times tables, set the start to 2 or more.",
+    "questionCount": "{count} questions"
+  },
+  "quiz": {
+    "quit": "Quit",
+    "delete": "Delete",
+    "submit": "Check",
+    "correct": "Correct!",
+    "wrong": "The answer is {answer}",
+    "next": "Next"
+  },
+  "result": {
+    "title": "Well done!",
+    "accuracy": "Accuracy",
+    "time": "Time",
+    "yourAnswer": "Your answer {value}",
+    "given": "You said {value}, it is {answer}",
+    "again": "Play again",
+    "settings": "Change settings"
+  },
+  "footer": {
+    "madeWith": "Made for young learners",
+    "contribute": "Contributions welcome"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Math Kids",
+  "tagline": "Belajar angka sambil bermain",
+  "sound": "Suara",
+  "setup": {
+    "title": "Ayo bermain",
+    "range": "Rentang angka",
+    "from": "Dari",
+    "start": "Mulai kuis",
+    "end": "Sampai",
+    "rangeHint": "Setiap operasi menghasilkan satu soal untuk tiap angka dalam rentang.",
+    "operators": "Operasi",
+    "shuffleEach": "Acak soal ini",
+    "shuffleAll": "Campurkan semua operasi",
+    "add": "Penjumlahan",
+    "subtract": "Pengurangan",
+    "multiply": "Perkalian",
+    "divide": "Pembagian",
+    "answerMode": "Kapan jawaban ditampilkan",
+    "answerEach": "Setelah tiap soal",
+    "answerEnd": "Hanya di akhir",
+    "answerFormat": "Cara menjawab",
+    "multipleChoice": "Pilih jawaban",
+    "essay": "Ketik jawaban",
+    "timer": "Tampilkan timer",
+    "tableHint": "Untuk latihan tabel perkalian, atur mulai dari 2 atau lebih.",
+    "questionCount": "{count} soal"
+  },
+  "quiz": {
+    "quit": "Keluar",
+    "delete": "Hapus",
+    "submit": "Cek",
+    "correct": "Benar!",
+    "wrong": "Jawabannya {answer}",
+    "next": "Lanjut"
+  },
+  "result": {
+    "title": "Hebat!",
+    "accuracy": "Ketepatan",
+    "time": "Waktu",
+    "yourAnswer": "Jawabanmu {value}",
+    "given": "Jawabmu {value}, benar {answer}",
+    "again": "Main lagi",
+    "settings": "Ubah pengaturan"
+  },
+  "footer": {
+    "madeWith": "Dibuat untuk anak-anak",
+    "contribute": "Terima kontribusi"
+  }
+}
