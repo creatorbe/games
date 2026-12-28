@@ -1,0 +1,82 @@
+{
+  "title": "Be Readr",
+  "tagline": "Practice reading hadith and good manners",
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "a11y": {
+    "language": "Language"
+  },
+  "kind": {
+    "hadith": "Hadith",
+    "ayat": "Verse"
+  },
+  "setup": {
+    "title": "Let's read",
+    "name": "Your name",
+    "namePlaceholder": "Type your name",
+    "nameHint": "Your name appears when you share your score.",
+    "tierLabel": "Difficulty",
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard",
+    "tierHint": "Easy uses short texts, hard uses long ones.",
+    "count": "Number of readings",
+    "countLabel": "Items",
+    "countHint": "Readings per session, from 1 to 20.",
+    "countLimit": "At most {limit} readings available for this choice.",
+    "sourceLabel": "Material",
+    "mix": "Mixed",
+    "hadith": "Hadith only",
+    "ayat": "Verses only",
+    "shuffle": "Shuffle the order",
+    "summary": "{count} readings · {tier} · {source}",
+    "start": "Start reading"
+  },
+  "read": {
+    "counter": "{index} / {total}",
+    "quit": "Quit",
+    "mic": "Read aloud",
+    "idle": "Tap the microphone, then read the text.",
+    "listening": "Listening...",
+    "done": "Nice, this reading is done.",
+    "denied": "Microphone permission denied. Enable it in the browser settings.",
+    "noSpeech": "No speech heard yet.",
+    "error": "Speech recognition stopped. Tap the microphone to try again.",
+    "unsupported": "This browser does not support speech recognition yet. Use a recent Chrome or Safari.",
+    "itemNote": "{read} of {total} words read correctly",
+    "next": "Next reading",
+    "finish": "See result",
+    "stop": "Finish this reading"
+  },
+  "result": {
+    "title": "Well done!",
+    "player": "Result for {name}",
+    "words": "Words read",
+    "again": "Read again",
+    "settings": "Change settings"
+  },
+  "share": {
+    "button": "Share",
+    "bannerTitle": "Someone shared a score",
+    "bannerDetail": "Score {score}%. Can you match it?",
+    "bannerStart": "Start now",
+    "sent": "Shared.",
+    "cancelled": "Cancelled.",
+    "copied": "Link copied to the clipboard.",
+    "copyFailed": "Copy it manually from the link box.",
+    "linkLabel": "Share link"
+  },
+  "install": {
+    "button": "Install app",
+    "hint": "Add it to the home screen for quick access. Speech reading still needs internet."
+  },
+  "footer": {
+    "craftedWith": "Crafted with",
+    "love": "love",
+    "openContribute": "Open contribute"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Be Readr",
+  "tagline": "Latihan baca hadith dan akhlak",
+  "theme": {
+    "label": "Tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem"
+  },
+  "a11y": {
+    "language": "Bahasa"
+  },
+  "kind": {
+    "hadith": "Hadith",
+    "ayat": "Ayat"
+  },
+  "setup": {
+    "title": "Ayo membaca",
+    "name": "Namamu",
+    "namePlaceholder": "Ketik namamu",
+    "nameHint": "Namamu muncul saat kamu membagikan skor.",
+    "tierLabel": "Tingkat kesulitan",
+    "easy": "Mudah",
+    "medium": "Sedang",
+    "hard": "Sulit",
+    "tierHint": "Mudah memakai teks pendek, sulit memakai teks panjang.",
+    "count": "Jumlah bacaan",
+    "countLabel": "Item",
+    "countHint": "Jumlah bacaan per sesi, dari 1 sampai 20.",
+    "countLimit": "Maksimal {limit} bacaan tersedia untuk pilihan ini.",
+    "sourceLabel": "Muatan",
+    "mix": "Campuran",
+    "hadith": "Hadith saja",
+    "ayat": "Ayat saja",
+    "shuffle": "Acak urutan muatan",
+    "summary": "{count} bacaan · {tier} · {source}",
+    "start": "Mulai membaca"
+  },
+  "read": {
+    "counter": "{index} / {total}",
+    "quit": "Keluar",
+    "mic": "Baca keras",
+    "idle": "Ketuk mikrofon lalu baca teksnya.",
+    "listening": "Mendengarkan...",
+    "done": "Bagus, bacaan selesai.",
+    "denied": "Izin mikrofon ditolak. Aktifkan dari pengaturan peramban.",
+    "noSpeech": "Belum ada suara terdengar.",
+    "error": "Pengenalan suara berhenti. Ketuk mikrofon untuk mencoba lagi.",
+    "unsupported": "Peramban ini belum mendukung pembacaan suara. Pakai Chrome atau Safari terbaru.",
+    "itemNote": "{read} dari {total} kata terbaca benar",
+    "next": "Bacaan berikutnya",
+    "finish": "Lihat hasil",
+    "stop": "Selesai bacaan ini"
+  },
+  "result": {
+    "title": "Mantap!",
+    "player": "Hasil {name}",
+    "words": "Kata terbaca",
+    "again": "Baca lagi",
+    "settings": "Ubah pengaturan"
+  },
+  "share": {
+    "button": "Bagikan",
+    "bannerTitle": "Ada yang membagikan skor",
+    "bannerDetail": "Skor {score}%. Coba kamu tiru?",
+    "bannerStart": "Mulai sekarang",
+    "sent": "Bagikan selesai.",
+    "cancelled": "Dibatalkan.",
+    "copied": "Tautan disalin ke papan klip.",
+    "copyFailed": "Salin manual dari kotak tautan.",
+    "linkLabel": "Tautan berbagi"
+  },
+  "install": {
+    "button": "Pasang aplikasi",
+    "hint": "Pasang di layar utama HP agar cepat dibuka. Pembacaan suara tetap butuh internet."
+  },
+  "footer": {
+    "craftedWith": "Dibuat dengan",
+    "love": "cinta",
+    "openContribute": "Buka kontribusi"
+  }
+}

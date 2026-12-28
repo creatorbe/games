@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Be Readr - latihan baca hadith dan akhlak</title>
+<meta name="description" content="Be Readr: latihan membaca hadith adab akhlak dan ayat dalam terjemahan Indonesia dan Inggris. Sistem menilai bacamu otomatis, dua bahasa, tanpa unduhan.">
+<meta name="keywords" content="be readr, baca hadith, hadith adab, akhlak, latihan membaca, aplikasi anak, mengaji">
+<meta name="author" content="Hasan Basri (CreatorB)">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#2f7d63">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="canonical" href="https://creatorbe.github.io/games/be-readr/">
+<link rel="alternate" hreflang="id-ID" href="https://creatorbe.github.io/games/be-readr/">
+<link rel="alternate" hreflang="en-US" href="https://creatorbe.github.io/games/be-readr/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/games/be-readr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="creatorbe">
+<meta property="og:title" content="Be Readr - latihan baca hadith dan akhlak">
+<meta property="og:description" content="Latihan membaca hadith adab akhlak dan ayat terjemahan. Sistem menilai bacamu otomatis dari suara, dua bahasa, tanpa unduhan.">
+<meta property="og:url" content="https://creatorbe.github.io/games/be-readr/">
+<meta property="og:image" content="https://creatorbe.github.io/games/be-readr/og-image.png">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Be Readr - latihan baca hadith dan akhlak">
+<meta name="twitter:description" content="Latihan membaca hadith adab akhlak dan ayat terjemahan. Sistem menilai bacamu otomatis dari suara, dua bahasa, tanpa unduhan.">
+<meta name="twitter:image" content="https://creatorbe.github.io/games/be-readr/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Be Readr",
+  "alternateName": "Be Readr - latihan baca hadith dan akhlak",
+  "url": "https://creatorbe.github.io/games/be-readr/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web browser",
+  "browserRequirements": "Requires JavaScript and a microphone",
+  "inLanguage": ["id-ID", "en-US"],
+  "description": "Latihan membaca hadith adab akhlak dan ayat terjemahan. Sistem menilai bacamu otomatis dari suara, dua bahasa, tanpa unduhan.",
+  "image": "https://creatorbe.github.io/games/be-readr/og-image.png",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Hasan Basri",
+    "url": "https://creatorbe.com"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Hasan Basri",
+    "url": "https://creatorbe.com"
+  }
+}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function () {
+  var stored = null;
+  try {
+    stored = localStorage.getItem("be-readr.theme");
+  } catch (error) {
+    stored = null;
+  }
+  if (stored) {
+    try {
+      stored = JSON.parse(stored);
+    } catch (error) {
+      stored = String(stored).replace(/^"|"$/g, "");
+    }
+  }
+  var pref = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+  var dark = pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <path d="M12 6.5c-1.8-1.6-4-2.3-6.5-2.3H3v13h2.5c2.5 0 4.7.7 6.5 2.3 1.8-1.6 4-2.3 6.5-2.3H21v-13h-2.5c-2.5 0-4.7.7-6.5 2.3Z"></path>
+        <path d="M12 6.5v13"></path>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <strong data-i18n="title">Be Readr</strong>
+      <small data-i18n="tagline">Latihan baca hadith dan akhlak</small>
+    </span>
+  </div>
+  <div class="topbar-actions">
+    <div id="theme-toggle" class="theme-picker">
+      <button class="theme-toggle" id="theme-toggle-button" type="button" data-mode="system" aria-label="Theme: system" title="Theme: system">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        <svg class="icon-system" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      </button>
+    </div>
+    <div class="lang-toggle" role="group" data-i18n-aria="a11y.language" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="id">ID</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="screen-setup" class="screen">
+    <div class="share-banner" id="share-banner" hidden>
+      <p class="share-banner-title" id="share-banner-title"></p>
+      <p class="share-banner-detail" id="share-banner-detail"></p>
+      <button id="share-banner-start" class="big-button small accent" type="button" data-i18n="share.bannerStart">Start now</button>
+    </div>
+
+    <div class="card">
+      <h1 class="card-title" data-i18n="setup.title">Ayo membaca</h1>
+
+      <div class="install-box" id="install-box" hidden>
+        <button id="install-button" class="big-button small ghost" type="button" data-i18n="install.button">Pasang aplikasi</button>
+        <p class="hint" data-i18n="install.hint">Pasang di layar utama HP agar cepat dibuka. Pembacaan suara tetap butuh internet.</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="player-name" data-i18n="setup.name">Your name</label>
+        <input id="player-name" type="text" class="name-input" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Type your name" data-i18n-placeholder="setup.namePlaceholder">
+        <p class="hint" data-i18n="setup.nameHint">Your name appears when you share your score.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" data-i18n="setup.tierLabel">Difficulty</span>
+        <div class="segmented">
+          <label><input type="radio" name="tier" value="easy" checked><span data-i18n="setup.easy">Easy</span></label>
+          <label><input type="radio" name="tier" value="medium"><span data-i18n="setup.medium">Medium</span></label>
+          <label><input type="radio" name="tier" value="hard"><span data-i18n="setup.hard">Hard</span></label>
+        </div>
+        <p class="hint" data-i18n="setup.tierHint">Easy uses short texts, hard uses long ones.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" data-i18n="setup.count">Number of readings</span>
+        <div class="range-row">
+          <label class="range-box">
+            <span data-i18n="setup.countLabel">Items</span>
+            <input id="item-count" type="number" inputmode="numeric" min="1" max="20" step="1" value="5">
+          </label>
+        </div>
+        <p class="hint" id="count-hint" data-i18n="setup.countHint">From 1 to 20 readings per session.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" data-i18n="setup.sourceLabel">Material</span>
+        <div class="segmented">
+          <label><input type="radio" name="source" value="mix" checked><span data-i18n="setup.mix">Mixed</span></label>
+          <label><input type="radio" name="source" value="hadith"><span data-i18n="setup.hadith">Hadith only</span></label>
+          <label><input type="radio" name="source" value="ayat"><span data-i18n="setup.ayat">Verses only</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="switch-row">
+          <input id="shuffle" type="checkbox" checked>
+          <span data-i18n="setup.shuffle">Shuffle the order</span>
+        </label>
+      </div>
+
+      <div class="summary" id="summary"></div>
+
+      <button id="start-button" class="big-button" type="button" data-i18n="setup.start">Start reading</button>
+    </div>
+  </section>
+
+  <section id="screen-read" class="screen" hidden>
+    <div class="quiz-bar">
+      <button id="quit-button" class="chip ghost" type="button" data-i18n="read.quit">Quit</button>
+      <div class="progress">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <span class="counter" id="read-counter">1 / 5</span>
+    </div>
+
+    <div class="card read-card">
+      <div class="read-meta">
+        <span class="chip-badge" id="read-kind">Hadith</span>
+        <span class="read-topic" id="read-topic"></span>
+      </div>
+      <p class="read-source" id="read-source"></p>
+
+      <p class="read-text" id="read-text"></p>
+
+      <div class="read-controls">
+        <button id="mic-button" class="mic-button" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="9" y="2.5" width="6" height="11" rx="3"></rect>
+            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"></path>
+          </svg>
+          <span data-i18n="read.mic">Read aloud</span>
+        </button>
+        <div class="read-side">
+          <span class="live-score" id="live-score">0%</span>
+          <p class="read-status" id="mic-status" role="status"></p>
+        </div>
+      </div>
+
+      <div class="item-result" id="item-result" hidden>
+        <div class="item-result-score" id="item-result-score">0%</div>
+        <p class="item-result-note" id="item-result-note"></p>
+        <button id="next-button" class="big-button small" type="button" data-i18n="read.next">Next</button>
+      </div>
+
+      <button id="stop-button" class="big-button small ghost" type="button" data-i18n="read.stop">Finish this reading</button>
+    </div>
+  </section>
+
+  <section id="screen-result" class="screen" hidden>
+    <div class="card result-card">
+      <h1 class="card-title" data-i18n="result.title">Well done!</h1>
+      <p class="result-player" id="result-player" hidden></p>
+      <div class="result-stars" id="result-stars">⭐⭐⭐</div>
+      <div class="score" id="result-score">0%</div>
+      <div class="result-grid">
+        <div><span data-i18n="result.words">Words read</span><strong id="result-words">0 / 0</strong></div>
+      </div>
+      <div class="review" id="review"></div>
+      <div class="button-row">
+        <button id="again-button" class="big-button small" type="button" data-i18n="result.again">Read again</button>
+        <button id="share-button" class="big-button small accent" type="button" data-i18n="share.button">Share</button>
+        <button id="settings-button" class="big-button small ghost" type="button" data-i18n="result.settings">Change settings</button>
+      </div>
+      <div class="share-box" id="share-box" hidden>
+        <p class="share-status" id="share-status" role="status"></p>
+        <input id="share-url" class="share-url" type="text" readonly spellcheck="false" data-i18n-aria="share.linkLabel" aria-label="Share link">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-line">
+    <span data-i18n="footer.craftedWith">Crafted with</span>
+    <svg class="heart" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" role="img" data-i18n-aria="footer.love" aria-label="love" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span class="foot-sep" aria-hidden="true">//</span>
+    <a class="foot-contribute" href="https://github.com/CreatorB/creatorbe.com" target="_blank" rel="noopener">
+      <span data-i18n="footer.openContribute">Open contribute</span>
+    </a>
+  </p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
