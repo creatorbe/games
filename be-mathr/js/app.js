@@ -1083,10 +1083,12 @@ function registerServiceWorker() {
 }
 
 async function boot() {
+  state.theme = readStoredTheme();
   bind();
   setupInstall();
   registerServiceWorker();
   initStars();
+  applyTheme(state.theme);
   restoreSettings();
   const shared = decodeSettings(window.location.search);
   if (shared.applied) {
@@ -1104,7 +1106,6 @@ async function boot() {
     state.lang = "id";
   }
   await loadLanguage(state.lang);
-  applyTheme(readStoredTheme());
 }
 
 boot();
