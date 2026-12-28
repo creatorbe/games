@@ -74,7 +74,7 @@
     "hint": "Pasang di layar utama HP agar tetap bisa dimainkan tanpa internet."
   },
   "theme": {
-    "label": "Tema",
+    "button": "Tema: {mode}",
     "light": "Terang",
     "dark": "Gelap",
     "system": "Sistem"

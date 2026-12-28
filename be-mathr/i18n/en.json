@@ -74,7 +74,7 @@
     "hint": "Add it to the home screen so it keeps working without internet."
   },
   "theme": {
-    "label": "Theme",
+    "button": "Theme: {mode}",
     "light": "Light",
     "dark": "Dark",
     "system": "System"

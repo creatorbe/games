@@ -32,6 +32,7 @@ const store = {
 };
 
 const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+const themeModes = ["system", "light", "dark"];
 
 const state = {
   lang: store.get("lang", null) || (navigator.language || "id").slice(0, 2),
@@ -98,6 +99,7 @@ const elements = {
   soundIcon: document.getElementById("sound-icon"),
   installBox: document.getElementById("install-box"),
   installButton: document.getElementById("install-button"),
+  themeButton: document.getElementById("theme-toggle-button"),
   confetti: document.getElementById("confetti")
 };
 
@@ -136,6 +138,7 @@ function applyLanguage() {
   document.querySelectorAll("[data-lang]").forEach((node) => {
     node.setAttribute("aria-pressed", node.dataset.lang === state.lang ? "true" : "false");
   });
+  syncThemeButton(state.theme);
   updateSummary();
   if (state.shared) {
     showShareBanner(state.shared);
@@ -726,13 +729,30 @@ function resolveTheme(pref) {
   return themeMedia.matches ? "dark" : "light";
 }
 
+function themeLabel(pref) {
+  const template = translate("theme.button");
+  if (template === "theme.button") {
+    return "Theme: " + pref;
+  }
+  return interpolate(template, { mode: translate("theme." + pref) });
+}
+
+function syncThemeButton(pref) {
+  const button = elements.themeButton;
+  if (!button) {
+    return;
+  }
+  button.setAttribute("data-mode", pref);
+  const label = themeLabel(pref);
+  button.setAttribute("aria-label", label);
+  button.setAttribute("title", label);
+}
+
 function applyTheme(pref) {
   state.theme = pref;
   const resolved = resolveTheme(pref);
   document.documentElement.setAttribute("data-theme", resolved);
-  document.querySelectorAll("[data-theme-choice]").forEach((node) => {
-    node.setAttribute("aria-pressed", node.dataset.themeChoice === pref ? "true" : "false");
-  });
+  syncThemeButton(pref);
   store.set("theme", pref);
   syncStars(resolved === "dark");
 }
@@ -971,9 +991,12 @@ function bind() {
   document.querySelectorAll("[data-lang]").forEach((node) => {
     node.addEventListener("click", () => loadLanguage(node.dataset.lang));
   });
-  document.querySelectorAll("[data-theme-choice]").forEach((node) => {
-    node.addEventListener("click", () => applyTheme(node.dataset.themeChoice));
-  });
+  if (elements.themeButton) {
+    elements.themeButton.addEventListener("click", () => {
+      const next = themeModes[(themeModes.indexOf(state.theme) + 1) % themeModes.length];
+      applyTheme(next);
+    });
+  }
   document.querySelectorAll(".keypad button").forEach((node) => {
     node.addEventListener("click", () => handleKey(node.dataset.key));
   });
@@ -1064,7 +1087,6 @@ async function boot() {
   setupInstall();
   registerServiceWorker();
   initStars();
-  applyTheme(readStoredTheme());
   restoreSettings();
   const shared = decodeSettings(window.location.search);
   if (shared.applied) {
@@ -1082,6 +1104,7 @@ async function boot() {
     state.lang = "id";
   }
   await loadLanguage(state.lang);
+  applyTheme(readStoredTheme());
 }
 
 boot();
